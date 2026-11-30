@@ -103,57 +103,37 @@ It runs on a computer you own, such as a Raspberry Pi, and kids open it in the b
 Every page has its own address, so refresh, the back button and bookmarks all work.
 
 ```mermaid
-flowchart TD
-    Start([Open Ticker Club]) --> Who{Signed in?}
-    Who -- "No" --> Jamie["Practice account 'Jamie'<br/>sample portfolio"]
-    Who -- "Kid" --> Overview
-    Who -- "Parent with kids" --> Family
+flowchart LR
+    Open([Open Ticker Club]) --> Who{Who?}
+    Who -- "new visitor" --> Jamie["Practice account<br/>Jamie"]
+    Who -- "kid" --> O
+    Who -- "parent" --> F
+    Jamie -. "Create family account" .-> F
 
-    Jamie --> Overview
-    Jamie -. Create family account .-> Signup[Parent sign-up]
-    Jamie -. Sign in .-> Signin["Sign in<br/>email + password or username + PIN"]
-    Signup --> Family
-    Signin --> Overview
-
-    subgraph Nav["Top navigation"]
-        Overview["Overview<br/>#/overview"]
-        Explore["Explore<br/>#/explore"]
-        Activity["Activity<br/>#/activity"]
-        Learn["Learn<br/>#/learn"]
-        Family["Family (parents)<br/>#/family"]
+    subgraph O["Overview · #/overview"]
+        O1[Portfolio value chart] --- O2[Holdings] --- O3[Watchlist]
+    end
+    subgraph E["Explore · #/explore"]
+        E1[Familiar companies] --- E2["All companies + filters"]
+    end
+    subgraph C["Company · ?stock=AAPL"]
+        C1["Chart · about · news"] --> C2[Buy / Sell ticket] --> C3[Review order]
+    end
+    subgraph A["Activity · #/activity"]
+        A1["Trades · gains · fees"]
+    end
+    subgraph L["Learn · #/learn"]
+        L1[10 lessons] --> L2[Simulators] --> L3["Quiz ★★★"] --> L4[Investing plan]
+    end
+    subgraph F["Family · #/family"]
+        F1[Child cards] --> F2["Child detail · #/family/12"]
+        F1 --> F3[Add a child]
+        F2 --> F4["Add cash · new PIN · remove"]
     end
 
-    Overview --> Value[Portfolio value chart<br/>1D · 1W · 1M · 3M · ALL]
-    Overview --> Holdings[Holdings and buying power]
-    Overview --> Watch["Watchlist<br/>#/overview?watch=1"]
-
-    Explore --> Shelf[Familiar companies shelf]
-    Explore --> All["All companies<br/>filters: sector, size, price, move"]
-    Shelf --> Company
-    All --> Company
-    Watch --> Company
-    Holdings --> Company
-
-    Company["Company dialog<br/>#/explore?stock=AAPL"] --> Chart[Price chart]
-    Company --> Research[About · facts · news]
-    Company --> Ticket[Buy / Sell ticket]
-    Ticket --> Review[Review order] --> Done[Trade recorded<br/>$1 virtual fee]
-    Done --> Activity
-
-    Activity --> Totals[Trades · locked-in gains · fees]
-
-    Learn --> Lessons["10 lessons<br/>#/learn/charts/3"]
-    Lessons --> Sim[Simulators] --> Quiz[3-question quiz ★] --> Try[Try it in the app]
-    Lessons --> Plan[My investing plan]
-
-    Family --> Child["Child detail<br/>#/family/12"]
-    Family --> AddChild[Add a child]
-    Child --> Manage[Add cash · new PIN · rename · remove]
-    Child --> Progress[Holdings · trades · lessons · plan]
-
-    Profile[Profile menu] --> Theme[Theme: Auto / Light / Dark]
-    Profile --> Pin[Change PIN or password]
-    Profile --> Out[Sign out]
+    O --> C
+    E --> C
+    C3 --> A
 ```
 
 How the pieces fit together on a home network:
