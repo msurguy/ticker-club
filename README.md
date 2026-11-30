@@ -103,37 +103,41 @@ It runs on a computer you own, such as a Raspberry Pi, and kids open it in the b
 Every page has its own address, so refresh, the back button and bookmarks all work.
 
 ```mermaid
-flowchart LR
-    Open([Open Ticker Club]) --> Who{Who?}
-    Who -- "new visitor" --> Jamie["Practice account<br/>Jamie"]
+flowchart TD
+    Open([Open Ticker Club]) --> Who{Who is it?}
+    Who -- "new visitor" --> Jamie["Practice account: Jamie"]
     Who -- "kid" --> O
     Who -- "parent" --> F
     Jamie -. "Create family account" .-> F
+    Jamie --> O
 
     subgraph O["Overview · #/overview"]
-        O1[Portfolio value chart] --- O2[Holdings] --- O3[Watchlist]
+        direction LR
+        O1[Portfolio chart] --- O2[Holdings] --- O3[Watchlist]
     end
     subgraph E["Explore · #/explore"]
-        E1[Familiar companies] --- E2["All companies + filters"]
+        direction LR
+        E1[Familiar companies] --- E2[All companies + filters]
     end
-    subgraph C["Company · ?stock=AAPL"]
-        C1["Chart · about · news"] --> C2[Buy / Sell ticket] --> C3[Review order]
+    subgraph C["Company dialog · ?stock=AAPL"]
+        direction LR
+        C1[Chart, about, news] --> C2[Buy / Sell] --> C3[Review order]
     end
     subgraph A["Activity · #/activity"]
-        A1["Trades · gains · fees"]
+        A1[Trades, gains, fees]
     end
     subgraph L["Learn · #/learn"]
+        direction LR
         L1[10 lessons] --> L2[Simulators] --> L3["Quiz ★★★"] --> L4[Investing plan]
     end
-    subgraph F["Family · #/family"]
-        F1[Child cards] --> F2["Child detail · #/family/12"]
+    subgraph F["Family · #/family (parents)"]
+        direction LR
+        F1[Child cards] --> F2["Child detail #/family/12"] --> F4[Add cash, new PIN, remove]
         F1 --> F3[Add a child]
-        F2 --> F4["Add cash · new PIN · remove"]
     end
 
-    O --> C
-    E --> C
-    C3 --> A
+    O --> E --> C --> A
+    O --> L
 ```
 
 How the pieces fit together on a home network:
