@@ -1,0 +1,26 @@
+# systemd unit for running Ticker Club on a Raspberry Pi or any Linux box.
+#
+#   sudo cp deploy/ticker-club.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/ticker-club.service   # check User and paths
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ticker-club
+#
+# Replace "pi" with your username and /home/pi/ticker-club with the folder you
+# cloned into. `which node` prints the path for ExecStart.
+[Unit]
+Description=Ticker Club (paper trading for kids)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/ticker-club
+Environment=HOST=0.0.0.0
+Environment=PORT=5173
+EnvironmentFile=-/home/pi/ticker-club/.env
+ExecStart=/usr/bin/node server/start.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

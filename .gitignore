@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-demo/
+
+# Family data: accounts, password hashes, trades. Never commit.
+data/
+backups/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets (the API key lives here)
+.env
+.env.*
+!.env.example
+
+# OS and editor clutter
+.DS_Store
+*.log
+.vscode/
+.idea/

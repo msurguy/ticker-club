@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 126" role="img" aria-labelledby="title">
+<title id="title">A leafy sprout growing from a stack of copper coins</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><circle fill="#174433" r=".7" cx="1" cy="1"/></pattern>
+ <pattern id="ribs" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-13)"><path d="M1 1v5" stroke="#3b342c" stroke-width="1.2"/></pattern>
+ <g id="coin" stroke="#20382d" stroke-width="1.9">
+  <path d="M-34 0a34 7 0 0 0 68 0v6c0 4-15 8-34 8s-34-4-34-8Z" fill="#e6a268"/>
+  <path d="M-33 1c5 8 60 9 66 0v6c-10 7-54 8-66-1Z" fill="url(#ribs)" stroke="none"/>
+  <ellipse rx="34" ry="8" fill="#ffda9d"/>
+  <ellipse rx="27.5" ry="5.1" fill="none" stroke="#aa7548" stroke-width=".9"/>
+ </g>
+</defs>
+<path fill="#d6ead4" d="M0 0h340v126H0z"/>
+<g fill="#aecfaf" opacity=".52"><path d="m0 95 89 31H0zM340 3l-60-3h60z"/><circle cx="182" cy="65" r="50" fill="#dfefd8"/></g>
+<ellipse cx="178" cy="112" rx="66" ry="5.5" fill="url(#dots)" opacity=".55"/>
+<g fill="none" stroke="#31503c" stroke-linecap="round">
+ <path d="M79 46q6-1 7-9 1 8 7 9-6 1-7 8-1-7-7-8Z" fill="#fff6ce" stroke-width="1.5"/>
+ <path d="M244 30q5-1 6-7 1 6 6 7-5 1-6 7-1-6-6-7Z" fill="#fff6ce" stroke-width="1.4"/>
+ <path d="m256 83 1.6-4 1.5 4 3.8 1.5-3.8 1.3-1.5 4-1.6-4-3.8-1.3Z" fill="#42825c" stroke="none"/>
+ <path d="m110 21 3 4m-10 1 5 2m94-15 2-4m2 9 5-3" stroke-width="1.8"/>
+</g>
+<g transform="translate(162 99) rotate(-5)">
+ <use href="#coin"/><use href="#coin" transform="translate(-2 -6)"/><use href="#coin" transform="translate(1 -13)"/><use href="#coin" transform="translate(-1 -20)"/>
+</g>
+<g transform="translate(203 103) rotate(7) scale(.76)"><use href="#coin"/><use href="#coin" transform="translate(1 -6)"/></g>
+<g fill="none" stroke="#193b2b" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M158 78q2-21 12-34l3 1q-10 16-10 33Z" fill="#59995e" stroke-width="2"/>
+ <path d="M161 62q-1-12-13-19l-1 2q10 10 11 19Z" fill="#65965b" stroke-width="1.5"/>
+ <path d="M155 53c-21 2-32-12-38-28 13 1 31 1 37 13q4 8 1 15Z" fill="#78b47a" stroke-width="2.2"/>
+ <path d="M118 26q25 14 37 26-22 2-37-26Z" fill="url(#dots)" stroke="none"/>
+ <path d="M124 29q18 9 30 22m-16-13 1-6m-1 7-7 1m16 4-1-7" stroke-width="1.1"/>
+ <path d="M166 49c-3-12 3-23 14-28 11-6 22-6 32-13-1 18-8 36-25 41-8 3-15 2-21 0Z" fill="#458858" stroke-width="2.2"/>
+ <path d="M166 49c15-14 30-20 45-40-1 20-10 34-24 40-7 3-15 2-21 0Z" fill="url(#dots)" stroke="none"/>
+ <path d="M169 46q20-14 38-32m-27 24 2-11m-3 12 13-1m-1-9 2-8" stroke="#d9edc5" stroke-width="1.3"/>
+ <path d="M154 79q6 2 14-1" stroke-width="1.4"/>
+</g>
+</svg>
