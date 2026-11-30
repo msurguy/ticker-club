@@ -1,5 +1,7 @@
 # Ticker Club
 
+[![Test and publish demo](https://github.com/msurguy/ticker-club/actions/workflows/pages.yml/badge.svg)](https://github.com/msurguy/ticker-club/actions/workflows/pages.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Practice investing for kids: real companies, virtual money, run from your own home.**
 
 Ticker Club is a paper-trading app for families. Kids explore thousands of US-listed companies, read the price charts, and buy and sell whole shares with pretend cash. A Learning hub with ten hands-on lessons covers what a stock is, why prices move, and when *not* to invest. Parents get a Family dashboard that shows how each child is investing and learning.
@@ -27,6 +29,7 @@ It runs on a computer you own, such as a Raspberry Pi, and kids open it in the b
 - [Configuration reference](#configuration-reference)
 - [Development](#development)
 - [How it's built](#how-its-built)
+- [License](#license)
 
 ---
 
@@ -390,6 +393,12 @@ Set these in `.env` (copy from [`.env.example`](.env.example)) or as environment
 - **Demo** (`src/demo/`): browser versions of `node:sqlite`, `node:crypto` and `node:fs`, so the same server code runs on GitHub Pages.
 
 Only market orders are supported. Limit orders, price alerts, corporate actions (splits and dividends) and historical backfill are on the roadmap.
+
+## License
+
+[MIT](LICENSE) © 2026 Maks Surguy
+
+The bundled company directory (`server/listings.json`) is a snapshot of public Nasdaq screener data. Market data from Finnhub and Yahoo Finance is subject to their own terms.
 
 ---
 

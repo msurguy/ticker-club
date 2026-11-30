@@ -1,6 +1,7 @@
 {
   "name": "ticker-club",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env server/dev.mjs",
